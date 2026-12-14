@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeff Lewis, Hyundai Sales</title>
+<meta name="description" content="Buying a car should be easy. Jeff Lewis at Route 1 Hyundai makes it easy, without the runaround.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lot:#E4ECF6;        /* pale sky blue ground */
+  --sticker:#FFFFFF;
+  --ink:#0E2548;        /* deep navy */
+  --soft:#4F6079;
+  --rule:#BCC9DB;
+  --marker:#F2B632;     /* amber accent */
+  --blue:#1D4FA3;       /* working blue */
+  --ok:#1F7A4D;
+  --disp:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--lot);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+.ph{border-bottom:2px dotted currentColor}
+.preview{background:var(--ink);color:#DDE3E8;font-size:14px;padding:8px 20px;text-align:center}
+.shell{max-width:1080px;margin:0 auto;padding:0 20px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.area{font-size:16px;color:var(--soft);margin:16px 0 0;max-width:34em}
+
+.textme b{font-weight:600}
+.textme:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+header.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px 0 14px;border-bottom:1px solid var(--rule)}
+.make{font-weight:600;font-size:15px;color:var(--soft)}
+.make.r{text-align:right}
+.make img{display:inline-block;vertical-align:middle;height:26px;width:auto}
+.make.r img{height:28px}
+.id{text-align:center}
+.name{font-family:var(--disp);font-weight:700;font-size:34px;line-height:1;letter-spacing:.02em;white-space:nowrap;display:inline-block;padding:0 2px 5px;border-bottom:4px solid var(--marker)}
+.role{font-size:13px;color:var(--soft);margin-top:6px}
+.hero{display:grid;grid-template-columns:1fr;grid-template-areas:"head" "text" "face" "intro";gap:14px;padding:22px 0 24px}
+.head{grid-area:head;text-align:center}
+.head .arrow{margin-left:auto;margin-right:auto}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(25px,7.4vw,46px);line-height:1.04;margin:0}
+.hero h1 span{display:block;white-space:nowrap}
+.arrow{display:block;width:190px;max-width:60%;height:14px;color:var(--marker);margin:12px 0 0}
+.face{grid-area:face;margin:0}
+.face img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 100%;border-radius:6px}
+.face figcaption{display:none}
+.intro{grid-area:intro;margin:0;font-size:18px;line-height:1.4;color:#243754}
+.textme{grid-area:text;justify-self:center;display:inline-flex;gap:8px;align-items:baseline;font-size:17px;color:var(--ink);text-decoration:none;border:1.5px solid var(--blue);border-radius:4px;padding:10px 16px;background:var(--sticker)}
+@media(min-width:900px){
+ .name{font-size:44px}.role{font-size:14px}.make img{height:40px}.make.r img{height:42px}
+ .hero{grid-template-columns:1fr 380px;grid-template-areas:". face" "head face" "intro face" "text face" ". face";grid-template-rows:1fr auto auto auto 1fr;gap:18px 48px;padding:44px 0 28px}
+ .head{text-align:left}.head .arrow{margin-left:0}
+ .hero h1{font-size:clamp(34px,4vw,51px)}
+ .arrow{width:210px;margin-top:20px}
+ .intro{font-size:22px;max-width:26em}
+ .textme{align-self:start;justify-self:start;margin-bottom:8px}
+ .face img{aspect-ratio:4/5;object-position:50% 100%}
+ .face figcaption{display:block;font-size:15px;color:var(--soft);margin-top:8px}
+}
+.pick{margin:14px 0 0;font-weight:600;font-size:16px;color:var(--soft)}
+.tags{display:grid;gap:10px;margin-top:10px}
+@media(min-width:760px){.tags{grid-template-columns:repeat(2,1fr)}}
+.tag{position:relative;font:inherit;text-align:left;cursor:pointer;border:0;background:var(--sticker);color:var(--ink);padding:18px 18px 18px 58px;min-height:92px;
+  clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 calc(100% - 22px),0 22px)}
+.tag::before{content:"";position:absolute;left:22px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--lot)}
+.tag b{display:block;font-family:var(--disp);font-weight:600;font-size:28px;line-height:1.05}
+.tag span{display:block;font-size:15px;color:var(--soft);margin-top:4px}
+.tag[aria-pressed=true]{background:var(--marker)}
+.tag[aria-pressed=true] span{color:#3D3410}
+.tag:focus-visible{outline:none}
+.tag:focus-visible b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+
+.ask{background:var(--sticker);margin-top:10px;padding:26px 22px 28px;border-radius:0 0 6px 6px}
+@media(min-width:760px){.ask{padding:34px 36px 36px}}
+.ask.solo{margin-top:0;border-radius:6px;max-width:760px}
+.ask h2{font-family:var(--disp);font-weight:600;font-size:34px;line-height:1.05;margin:0 0 4px}
+.ask .lede{margin:0 0 20px;color:var(--soft);font-size:16px}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#F4F7FB;border:1.5px solid var(--rule);border-radius:4px;padding:13px 14px}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--marker);outline-offset:1px;border-color:var(--ink)}
+.set{display:none}.set.on{display:contents}
+.how{display:flex;gap:10px;flex-wrap:wrap}
+.how label{margin:0;font-weight:500;font-size:17px;border:1.5px solid var(--rule);border-radius:4px;padding:11px 16px;cursor:pointer;background:#F4F7FB}
+.how input{position:absolute;opacity:0}
+.how input:checked+span{font-weight:600}
+.how label:has(input:checked){border-color:var(--ink);background:var(--sticker);box-shadow:inset 0 -4px 0 var(--marker)}
+.how label:has(input:focus-visible){outline:3px solid var(--marker)}
+.agree{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--soft);margin:0}
+.agree input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.send{font-family:var(--disp);font-weight:600;font-size:26px;letter-spacing:.01em;background:var(--blue);color:#fff;border:0;border-radius:4px;padding:15px 30px;cursor:pointer;width:100%}
+@media(min-width:760px){.send{width:auto}}
+.send:hover{background:#163F85}
+.send:focus-visible{outline:3px solid var(--marker);outline-offset:3px}
+.err{display:none;color:#A32626;font-size:15px;font-weight:600;margin:0}
+.err.on{display:block}
+.done{display:none}
+.done.on{display:block}
+.done h2{color:var(--ok)}
+.done p{max-width:34em;margin:10px 0 0}
+.done .note{font-size:15px;color:var(--soft);border-left:4px solid var(--marker);padding-left:14px;margin-top:20px}
+
+section.block{padding:72px 0 0}
+section.block>h2{font-family:var(--disp);font-weight:700;font-size:clamp(38px,6.5vw,60px);line-height:1;margin:0 0 22px;max-width:14em}
+
+/* the window sticker */
+.monroney{background:var(--sticker);border:2px solid var(--ink);border-radius:6px;max-width:640px}
+@media(min-width:900px){.two{display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:56px;align-items:start}.monroney{transform:rotate(-.6deg)}}
+.monroney .band{background:var(--ink);color:#fff;padding:14px 20px;font-family:var(--disp);font-weight:600;font-size:26px;line-height:1.1}
+.monroney ul{list-style:none;margin:0;padding:6px 20px 0}
+.monroney li{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:17px}
+.monroney li i{flex:1;border-bottom:2px dotted var(--rule);transform:translateY(-4px);min-width:16px}
+.monroney li em{font-style:normal;font-weight:600;font-size:15px;white-space:nowrap}
+.monroney .total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 4px;font-family:var(--disp);font-weight:700}
+.monroney .total span{font-size:26px}
+.monroney .total strong{font-size:64px;line-height:1;background:var(--marker);padding:0 12px}
+.monroney .fine{padding:6px 20px 18px;margin:0;font-size:14px;color:var(--soft)}
+.aside p{margin:0 0 16px;max-width:26em}
+.aside h3{font-family:var(--disp);font-weight:600;font-size:28px;line-height:1.1;margin:0 0 8px}
+@media(max-width:899px){.aside{margin-top:36px}}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:26px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr);gap:36px}}
+.steps li{counter-increment:s;border-top:3px solid var(--blue);padding-top:14px}
+.steps li::before{content:counter(s);color:var(--blue);font-family:var(--disp);font-weight:700;font-size:56px;line-height:1;display:block}
+.steps b{display:block;font-family:var(--disp);font-weight:600;font-size:27px;line-height:1.1;margin:6px 0}
+.steps span{color:#243754;font-size:17px}
+
+.hello{display:grid;gap:28px}
+@media(min-width:760px){.hello{grid-template-columns:260px 1fr;gap:48px;align-items:center}}
+.clip{display:block;aspect-ratio:9/16;max-width:260px;width:100%;background:var(--ink);border-radius:18px;object-fit:cover}
+.hello p{max-width:30em;margin:0 0 14px;font-size:19px}
+.hello .sig{font-family:var(--disp);font-weight:600;font-size:26px}
+
+.again{margin-top:72px;background:var(--marker);padding:34px 22px;border-radius:6px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.again p{font-family:var(--disp);font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1;margin:0;max-width:14em}
+.again a{font-family:var(--disp);font-weight:600;font-size:24px;background:var(--ink);color:#fff;text-decoration:none;padding:13px 26px;border-radius:4px}
+.again a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.vip{margin-top:72px;background:var(--ink);color:#fff;border-radius:6px;padding:40px 22px 36px}
+@media(min-width:760px){.vip{padding:56px 44px 48px}}
+.vip .kicker{color:var(--marker);font-weight:600;font-size:17px;margin:0 0 8px}
+.vip h2{font-family:var(--disp);font-weight:700;font-size:clamp(38px,6.5vw,60px);line-height:1;margin:0 0 30px;max-width:13em}
+.vip ul{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+@media(min-width:760px){.vip ul{grid-template-columns:repeat(3,1fr);gap:32px}}
+.vip li{border-top:3px solid var(--marker);padding-top:14px}
+.vip li b{display:block;font-family:var(--disp);font-weight:600;font-size:28px;line-height:1.1;margin-bottom:6px}
+.vip li span{color:#C9D2DA;font-size:17px}
+.vip .go{display:inline-block;text-decoration:none;margin-top:34px;font-family:var(--disp);font-weight:600;font-size:24px;background:var(--marker);color:var(--ink);border:0;border-radius:4px;padding:13px 26px;cursor:pointer}
+.vip .go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.faq{max-width:760px}
+.faq details{background:var(--sticker);border-radius:6px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px;font-family:var(--disp);font-weight:600;font-size:27px;line-height:1.1}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:32px;line-height:1;color:var(--blue)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.faq .a{padding:0 20px 20px;font-size:17px;color:#243754;max-width:38em}
+.faq .a p{margin:0 0 10px}
+.drivers{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:760px){.drivers{grid-template-columns:repeat(4,1fr)}.drivers blockquote{grid-column:span 1}}
+.drivers .shot{aspect-ratio:1;border:2px dashed var(--rule);border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:15px;color:var(--soft)}
+.drivers blockquote{grid-column:span 2;margin:0;background:var(--sticker);border-radius:6px;padding:20px;font-size:18px}
+.drivers blockquote cite{display:block;font-style:normal;font-weight:600;font-size:15px;margin-top:10px}
+@media(min-width:760px){.drivers blockquote{grid-column:auto}}
+.shots{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.quotes{display:grid;gap:12px;margin-top:12px}
+.quotes blockquote{margin:0;background:var(--sticker);border-radius:6px;padding:20px;font-size:18px}
+.quotes cite{display:block;font-style:normal;font-weight:600;font-size:14px;color:var(--soft);margin-top:12px}
+@media(min-width:760px){.shots{grid-template-columns:repeat(3,1fr)}.quotes{grid-template-columns:repeat(3,1fr)}}
+.sub{color:var(--soft);font-size:16px;margin:-10px 0 22px;max-width:36em}
+footer{margin-top:56px;border-top:1px solid var(--rule);padding:22px 0 44px;font-size:15px;color:var(--soft);display:grid;gap:8px}
+footer strong{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="preview">Preview version. The form isn't connected yet, and anything with a dotted underline is a placeholder.</div>
+<div class="shell">
+
+  <header class="bar">
+    <div class="make"><img src="img/logo-genesis.png" alt="Genesis" width="330" height="111"></div>
+    <div class="id"><div class="name">Jeff Lewis</div><div class="role">Sales at Route 1 Hyundai</div></div>
+    <div class="make r"><img src="img/logo-hyundai.png" alt="Hyundai" width="220" height="113"></div>
+  </header>
+
+  <div class="hero">
+    <div class="head">
+      <h1><span>Buying a car should be easy.</span> <span>Let me make it easy.</span></h1>
+      <svg class="arrow" viewBox="0 0 240 16" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M8 8h220" stroke="currentColor" stroke-width="2.5"/><path d="M226 1.5l12 6.5-12 6.5z" fill="currentColor"/><path d="M10 8L2 2M10 8L2 14M19 8L11 2M19 8L11 14" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+    </div>
+    <figure class="face"><img src="img/jeff-showroom.jpg" alt="Jeff Lewis smiling in the dealership showroom, wearing a Genesis jacket" width="1200" height="1600"><figcaption>That's me, in the showroom.</figcaption></figure>
+    <p class="intro">I'm Jeff. I've been selling cars a long time, without the runaround.</p>
+    <a class="textme" href="#" id="textme">Rather text? <b>Text Jeff at <span class="ph">his cell number</span></b></a>
+  </div>
+
+  <div id="start">
+    <p class="pick">What can I help you with?</p>
+    <div class="tags" role="group" aria-label="What can I help you with?">
+      <button class="tag" type="button" data-set="find" aria-pressed="true"><b>Find me a vehicle</b><span>New or used. I'll check what's here and what's on the truck.</span></button>
+      <button class="tag" type="button" data-set="vip" aria-pressed="false"><b>Book a VIP visit</b><span>Pick a time. I'll have the car out front and ready.</span></button>
+      <button class="tag" type="button" data-set="trade" aria-pressed="false"><b>What's my trade worth?</b><span>A real number from me, not a website guess.</span></button>
+      <button class="tag" type="button" data-set="lease" aria-pressed="false"><b>My lease is ending</b><span>I'll lay out your options before the deadline.</span></button>
+    </div>
+
+    <div class="ask">
+      <form id="form" novalidate>
+        <h2 id="formTitle">What are you looking for?</h2>
+        <p class="lede" id="formLede">The more you tell me, the faster I can find it.</p>
+        <div class="grid">
+          <div><label for="fn">First name</label><input id="fn" type="text" autocomplete="given-name"></div>
+          <div><label for="ph">Mobile number</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel"></div>
+
+          <div class="set on" data-for="find">
+            <div class="wide"><label for="model">Which one?</label>
+              <select id="model"><option>Not sure yet</option>
+                <optgroup label="Hyundai models"><option>Elantra</option><option>Sonata</option><option>Venue</option><option>Kona</option><option>Tucson</option><option>Santa Fe</option><option>Palisade</option><option>Santa Cruz</option><option>Ioniq 5</option><option>Ioniq 6</option><option>Ioniq 9</option></optgroup>
+                <optgroup label="Genesis models"><option>Genesis G70</option><option>Genesis G80</option><option>Genesis G90</option><option>Genesis GV60</option><option>Genesis GV70</option><option>Genesis GV80</option></optgroup>
+                <optgroup label="Used cars"><option value="used">A used car, any make</option></optgroup>
+              </select></div>
+            <div class="wide"><label for="must">Must-haves</label><textarea id="must" placeholder="Color, third row, hybrid, leather, a trade-in you're bringing"></textarea></div>
+          </div>
+
+          <div class="set" data-for="vip">
+            <div><label for="vcar">Car you're interested in</label><input id="vcar" type="text" placeholder="Or say 'not sure yet'"></div>
+            <div><label for="when">Best day and time</label><input id="when" type="text" placeholder="Saturday morning"></div>
+            <div class="wide"><label for="vtrade">Bringing a trade? Tell me about it</label><input id="vtrade" type="text" placeholder="Optional. Year, make, model and miles"></div>
+          </div>
+
+          <div class="set" data-for="trade">
+            <div><label for="tcar">Year, make and model</label><input id="tcar" type="text" placeholder="2017 Honda CR-V"></div>
+            <div><label for="tmiles">About how many miles?</label><input id="tmiles" type="text" inputmode="numeric"></div>
+            <div class="wide"><label for="tnote">Anything I should know?</label><textarea id="tnote" placeholder="Accidents, new tires, still owe money on it"></textarea></div>
+          </div>
+
+          <div class="set" data-for="lease">
+            <div><label for="lcar">What are you driving now?</label><input id="lcar" type="text" placeholder="2024 Tucson"></div>
+            <div><label for="lend">When does the lease end?</label><input id="lend" type="text" placeholder="March"></div>
+            <div class="wide"><label for="lnote">What are you leaning toward?</label>
+              <select id="lnote"><option>Not sure yet</option><option>Lease another one</option><option>Buy the one I have</option><option>Something different</option><option>Just turn it in</option></select></div>
+          </div>
+
+          <div class="wide">
+            <label id="howl">Best way to reach you</label>
+            <div class="how" role="radiogroup" aria-labelledby="howl">
+              <label><input type="radio" name="how" value="Text" checked><span>Text me</span></label>
+              <label><input type="radio" name="how" value="Call"><span>Call me</span></label>
+            </div>
+          </div>
+          <div class="wide">
+            <label class="agree"><input id="ok" type="checkbox"><span>It's fine for Jeff to text or call me about this request. Message and data rates may apply. Reply STOP any time and he stops.</span></label>
+          </div>
+          <p class="err wide" id="err" role="alert"></p>
+          <div class="wide"><button class="send" type="submit">Send it to Jeff</button></div>
+        </div>
+      </form>
+
+      <div class="done" id="done" tabindex="-1">
+        <h2>Got it, <span id="who"></span>.</h2>
+        <p id="doneMsg"></p>
+        <p class="note">Preview only. Nothing was sent. In the live version this request goes straight to Jeff's phone the moment you press the button.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="vip" aria-labelledby="viph">
+    <p class="kicker">The VIP visit</p>
+    <h2 id="viph">Book with me, and your visit is ready when you walk in.</h2>
+    <ul>
+      <li><b>Vehicle pulled up</b><span>Clean, warmed up and parked out front for your test drive.</span></li>
+      <li><b>No waiting around</b><span>Your time is blocked off just for you.</span></li>
+      <li><b>Trade looked at first</b><span>Send your trade info ahead and we start the visit with answers.</span></li>
+    </ul>
+    <a class="go" href="#book">Book my VIP visit</a>
+  </section>
+
+  <section class="block">
+    <h2>What happens when you press send</h2>
+    <ol class="steps">
+      <li><b>Your request lands on my phone</b><span>No call center. Me.</span></li>
+      <li><b>You get straight answers</b><span>No pressure.</span></li>
+      <li><b>You come see it, and ask for Jeff</b><span>No starting over with a stranger.</span></li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>Straight answers, no pressure</h2>
+    <div class="faq">
+      <details><summary>Hyundai or Genesis?</summary><div class="a">
+        <p>Genesis started as Hyundai's luxury line and is now its own brand. You pay more for a quieter, more upscale ride and finish.</p>
+        <p>Hyundai gives you a lot of car and a lot of features for the money. If you're looking at both, tell me what matters most to you and I'll give you a straight comparison.</p></div></details>
+      <details><summary>Hybrid, electric or gas?</summary><div class="a">
+        <p>Mostly short trips and you can charge at home? An electric car like the Ioniq 5 can be the cheapest to run.</p>
+        <p>Lots of highway miles, or no easy place to charge? A hybrid like the Tucson Hybrid saves gas without changing how you live.</p>
+        <p>Not sure? Tell me how you drive in a normal week and I'll point you to the right one.</p></div></details>
+      <details><summary>First time buying?</summary><div class="a">
+        <p>Bring your driver's license and proof of insurance. If you're financing, recent pay stubs and proof of address help. If you're trading in, bring the title or your loan payoff info, and every key.</p>
+        <p>Expect a test drive, a look at your trade, and the numbers in writing before you sign anything. Ask me anything along the way. No question is a dumb one.</p></div></details>
+      <details><summary>New or used?</summary><div class="a">
+        <p>New gets you the full factory warranty and the latest features. Used costs less up front. Certified pre-owned sits in the middle, with an inspection and extra warranty coverage.</p>
+        <p>Tell me your budget and I'll show you the best new and used option side by side, so you can see the difference for yourself.</p></div></details>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Happy drivers</h2>
+    <p class="sub">Real customers, real deliveries, and what customers wrote on Google.</p>
+    <div class="shots">
+      <img src="img/driver-1.jpg" alt="A customer holding the keys beside his new black Hyundai SUV" width="720" height="720" loading="lazy">
+      <img src="img/driver-2.jpg" alt="Jeff with two smiling customers beside their new car" width="720" height="720" loading="lazy">
+      <img src="img/driver-3.jpg" alt="Jeff with a smiling customer in front of the Route 1 Hyundai showroom" width="720" height="720" loading="lazy">
+      <img src="img/driver-4.jpg" alt="Jeff with a customer giving a thumbs-up beside his new car" width="720" height="720" loading="lazy">
+      <img src="img/driver-5.jpg" alt="Two customers holding the keys in front of their new silver Hyundai SUV" width="720" height="720" loading="lazy">
+      <img src="img/driver-6.jpg" alt="Two happy customers sharing a kiss beside their new silver Hyundai SUV" width="720" height="720" loading="lazy">
+    </div>
+    <div class="quotes">
+      <blockquote>“Jeff Lewis went above and beyond in helping me find a perfect car. He was patient, honest and most of all reliable.”<cite>Rebecca O., Google review of Route 1 Hyundai</cite></blockquote>
+      <blockquote>“The buying experience was very pleasant and hassle free. My salesperson, Jeff Lewis, was great!”<cite>Greg T., Google review of Route 1 Hyundai</cite></blockquote>
+      <blockquote>“For a first time car, we was treated with respect and the process was easy. [...] Mr. Jeff Lewis was super efficient. I'm glad he was our salesperson.”<cite>Nicole G., Google review of Route 1 Hyundai</cite></blockquote>
+      <blockquote>“Special thank you to salesperson Jeff Lewis who went above and beyond to make my experience exceptional.”<cite>Kim S., Google review of Route 1 Hyundai</cite></blockquote>
+      <blockquote>“Jeff Lewis was the salesman that I worked with and from the moment I walked in the door he was pleasant, professional and got me the deal I wanted!”<cite>Raquel V., Google review of Route 1 Hyundai</cite></blockquote>
+      <blockquote>“Jeff is indeed on top of his work, very humble, well equipped with the knowledge around his area and was able to answer all of our queries.”<cite>Sachin K., Google review of Route 1 Hyundai</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="block" id="book">
+    <h2>Pick a time. I'll have everything ready.</h2>
+    <div class="ask solo">
+      <form id="form2" novalidate>
+        <div class="grid">
+          <div><label for="fn2">First name</label><input id="fn2" type="text" autocomplete="given-name"></div>
+          <div><label for="ph2">Mobile number</label><input id="ph2" type="tel" inputmode="tel" autocomplete="tel"></div>
+          <div><label for="vcar2">Vehicle you're interested in</label><input id="vcar2" type="text" placeholder="Or say 'not sure yet'"></div>
+          <div><label for="when2">Best day and time</label><input id="when2" type="text" placeholder="Saturday morning"></div>
+          <div class="wide">
+            <label id="howl2">Best way to reach you</label>
+            <div class="how" role="radiogroup" aria-labelledby="howl2">
+              <label><input type="radio" name="how2" value="Text" checked><span>Text me</span></label>
+              <label><input type="radio" name="how2" value="Call"><span>Call me</span></label>
+            </div>
+          </div>
+          <div class="wide"><label class="agree"><input id="ok2" type="checkbox"><span>It's fine for Jeff to text or call me about this request. Message and data rates may apply. Reply STOP any time and he stops.</span></label></div>
+          <p class="err wide" id="err2" role="alert"></p>
+          <div class="wide"><button class="send" type="submit">Book my VIP visit</button></div>
+        </div>
+      </form>
+      <div class="done" id="done2" tabindex="-1">
+        <h2>Got it, <span id="who2"></span>.</h2>
+        <p id="doneMsg2"></p>
+        <p class="note">Preview only. Nothing was sent. In the live version this request goes straight to Jeff's phone the moment you press the button.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Jeff Lewis</strong>, sales consultant at Route 1 Hyundai, <span class="ph">dealership address</span>. Call or text <span class="ph">Jeff's number</span>.</div>
+    <div>Your details go to Jeff and the dealership's sales records, and nowhere else. No lists, no spam.</div>
+    <div>This is Jeff's personal page. Vehicle availability and pricing are confirmed by the dealership.</div>
+  </footer>
+</div>
+
+<script>
+const copy = {
+  find:{t:"What are you looking for?", l:"The more you tell me, the faster I can find it.",
+        d:n=>`I'm on it. Expect a ${n.how==="Call"?"call":"text"} from me about ${n.model==="Not sure yet"?"a couple of good options":n.model==="used"?"some good used options":"the "+n.model} shortly.`},
+  vip:{t:"Pick a time. I'll have everything ready.", l:"Tell me what you want to drive and when you can come in.",
+        d:n=>`I'll ${n.how==="Call"?"call":"text"} you to lock in ${n.when||"your time"}, and I'll have ${n.vcar&&!/not sure/i.test(n.vcar)?"the "+n.vcar:"a couple of good options"} pulled up and ready when you get here.${n.vtrade?" I'll look at your trade before you arrive.":""}`},
+  trade:{t:"Tell me about your trade", l:"I'll come back with a real number, and what it does to your payment.",
+        d:n=>`I'll look up your ${n.tcar||"car"} and ${n.how==="Call"?"call":"text"} you a real number. If you can, snap four photos of it for me when I reach out.`},
+  lease:{t:"Let's get ahead of your lease", l:"Most people have more options than the letter in the mail says.",
+        d:n=>`I'll pull together your options${n.lend?" before "+n.lend:""} and ${n.how==="Call"?"call":"text"} you so nothing sneaks up on you.`}
+};
+let mode = "find";
+const $ = s => document.querySelector(s);
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+  document.querySelector('.tag[data-set="'+b.dataset.pick+'"]').click();
+  $("#start").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}));
+$("#textme").addEventListener("click", e => e.preventDefault());
+document.querySelectorAll(".tag").forEach(b => b.addEventListener("click", () => {
+  mode = b.dataset.set;
+  document.querySelectorAll(".tag").forEach(x => x.setAttribute("aria-pressed", x===b));
+  document.querySelectorAll(".set").forEach(x => x.classList.toggle("on", x.dataset.for===mode));
+  $("#formTitle").textContent = copy[mode].t;
+  $("#formLede").textContent = copy[mode].l;
+  $("#form").style.display = ""; $("#done").classList.remove("on"); $("#err").classList.remove("on");
+}));
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#fn").value.trim(), digits = $("#ph").value.replace(/\D/g,"");
+  let msg = "";
+  if(!name) msg = "Add your first name so Jeff knows who he's talking to.";
+  else if(digits.length < 10) msg = "Add a 10-digit mobile number so Jeff can reach you.";
+  else if(!$("#ok").checked) msg = "Check the box so Jeff has your okay to text or call.";
+  if(msg){ const el = $("#err"); el.textContent = msg; el.classList.add("on"); return; }
+  const how = document.querySelector("input[name=how]:checked").value;
+  $("#who").textContent = name;
+  $("#doneMsg").textContent = copy[mode].d({how, model:$("#model").value, vcar:$("#vcar").value.trim(), when:$("#when").value.trim(), vtrade:$("#vtrade").value.trim(), tcar:$("#tcar").value.trim(), lend:$("#lend").value.trim()});
+  $("#form").style.display = "none";
+  const d = $("#done"); d.classList.add("on"); d.focus();
+});
+$("#form2").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#fn2").value.trim(), digits = $("#ph2").value.replace(/\D/g,"");
+  let msg = "";
+  if(!name) msg = "Add your first name so Jeff knows who he's talking to.";
+  else if(digits.length < 10) msg = "Add a 10-digit mobile number so Jeff can reach you.";
+  else if(!$("#ok2").checked) msg = "Check the box so Jeff has your okay to text or call.";
+  if(msg){ const el = $("#err2"); el.textContent = msg; el.classList.add("on"); return; }
+  $("#who2").textContent = name;
+  $("#doneMsg2").textContent = copy.vip.d({how:document.querySelector("input[name=how2]:checked").value, vcar:$("#vcar2").value.trim(), when:$("#when2").value.trim(), vtrade:""});
+  $("#form2").style.display = "none";
+  const d = $("#done2"); d.classList.add("on"); d.focus();
+});
+</script>
+</body>
+</html>
