@@ -61,7 +61,8 @@ header.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;ga
 .face img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 100%;border-radius:6px}
 .face figcaption{display:none}
 .intro{grid-area:intro;margin:0;font-size:18px;line-height:1.4;color:#243754}
-.textme{grid-area:text;justify-self:center;display:inline-flex;gap:8px;align-items:baseline;font-size:17px;color:var(--ink);text-decoration:none;border:1.5px solid var(--blue);border-radius:4px;padding:10px 16px;background:var(--sticker)}
+.reach{grid-area:text;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.textme{display:inline-flex;gap:8px;align-items:baseline;font-size:17px;color:var(--ink);text-decoration:none;border:1.5px solid var(--blue);border-radius:4px;padding:10px 16px;background:var(--sticker)}
 @media(min-width:900px){
  .name{font-size:44px}.role{font-size:14px}.make img{height:40px}.make.r img{height:42px}
  .hero{grid-template-columns:1fr 380px;grid-template-areas:". face" "head face" "intro face" "text face" ". face";grid-template-rows:1fr auto auto auto 1fr;gap:18px 48px;padding:44px 0 28px}
@@ -69,7 +70,7 @@ header.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;ga
  .hero h1{font-size:clamp(34px,4vw,51px)}
  .arrow{width:210px;margin-top:20px}
  .intro{font-size:22px;max-width:26em}
- .textme{align-self:start;justify-self:start;margin-bottom:8px}
+ .reach{justify-content:flex-start;align-self:start;margin-bottom:8px}
  .face img{aspect-ratio:4/5;object-position:50% 100%}
  .face figcaption{display:block;font-size:15px;color:var(--soft);margin-top:8px}
 }
@@ -190,11 +191,12 @@ section.block>h2{font-family:var(--disp);font-weight:700;font-size:clamp(38px,6.
 .sub{color:var(--soft);font-size:16px;margin:-10px 0 22px;max-width:36em}
 footer{margin-top:56px;border-top:1px solid var(--rule);padding:22px 0 44px;font-size:15px;color:var(--soft);display:grid;gap:8px}
 footer strong{color:var(--ink)}
+footer a{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="preview">Preview version. The form isn't connected yet, and anything with a dotted underline is a placeholder.</div>
+<div class="preview">Preview version. The forms aren't connected yet, so nothing typed into them reaches Jeff.</div>
 <div class="shell">
 
   <header class="bar">
@@ -210,7 +212,7 @@ footer strong{color:var(--ink)}
     </div>
     <figure class="face"><img src="img/jeff-showroom.jpg" alt="Jeff Lewis smiling in the dealership showroom, wearing a Genesis jacket" width="1200" height="1600"><figcaption>That's me, in the showroom.</figcaption></figure>
     <p class="intro">I'm Jeff. I've been selling cars a long time, without the runaround.</p>
-    <a class="textme" href="#" id="textme">Rather text? <b>Text Jeff at <span class="ph">his cell number</span></b></a>
+    <div class="reach"><a class="textme" href="sms:+17327435879">Text Jeff: <b>(732) 743-5879</b></a><a class="textme" href="tel:+17327435879"><b>Call</b></a></div>
   </div>
 
   <div id="start">
@@ -372,7 +374,7 @@ footer strong{color:var(--ink)}
   </section>
 
   <footer>
-    <div><strong>Jeff Lewis</strong>, sales consultant at Route 1 Hyundai, <span class="ph">dealership address</span>. Call or text <span class="ph">Jeff's number</span>.</div>
+    <div><strong>Jeff Lewis</strong>, sales consultant at Route 1 Hyundai, <span class="ph">dealership address</span>. Call or text <a href="tel:+17327435879">(732) 743-5879</a>. Email <a href="mailto:jerseyjeffautos@gmail.com">jerseyjeffautos@gmail.com</a>.</div>
     <div>Your details go to Jeff and the dealership's sales records, and nowhere else. No lists, no spam.</div>
     <div>This is Jeff's personal page. Vehicle availability and pricing are confirmed by the dealership.</div>
   </footer>
@@ -395,7 +397,6 @@ document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click"
   document.querySelector('.tag[data-set="'+b.dataset.pick+'"]').click();
   $("#start").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 }));
-$("#textme").addEventListener("click", e => e.preventDefault());
 document.querySelectorAll(".tag").forEach(b => b.addEventListener("click", () => {
   mode = b.dataset.set;
   document.querySelectorAll(".tag").forEach(x => x.setAttribute("aria-pressed", x===b));

@@ -35,7 +35,7 @@ Source of truth: Jeff's handwritten outline (Dec 13, 2026). Change this file fir
 - Reviews: six word-for-word excerpts from Google reviews of Route 1 Hyundai that name Jeff (first name and last initial only)
 
 ## Still open
-- Jeff's cell number, dealership address
+- Contact: (732) 743-5879 (his separate website number) and jerseyjeffautos@gmail.com are on the page. Dealership address still needed
 - Jeff confirms the Hyundai and Genesis model lists and reads the 4 answers
 - Connect the forms so leads reach Jeff's phone
 - Video needs a new end card (it still carries the old headline)
