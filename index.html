@@ -196,7 +196,7 @@ footer a{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="preview">Preview version. The forms aren't connected yet, so nothing typed into them reaches Jeff.</div>
+<div class="preview">Test version. We're still checking that requests reach Jeff. To be sure, text or call him.</div>
 <div class="shell">
 
   <header class="bar">
@@ -279,7 +279,7 @@ footer a{color:var(--ink)}
       <div class="done" id="done" tabindex="-1">
         <h2>Got it, <span id="who"></span>.</h2>
         <p id="doneMsg"></p>
-        <p class="note">Preview only. Nothing was sent. In the live version this request goes straight to Jeff's phone the moment you press the button.</p>
+        <p class="note">Your request is on its way to Jeff.</p>
       </div>
     </div>
   </div>
@@ -368,7 +368,7 @@ footer a{color:var(--ink)}
       <div class="done" id="done2" tabindex="-1">
         <h2>Got it, <span id="who2"></span>.</h2>
         <p id="doneMsg2"></p>
-        <p class="note">Preview only. Nothing was sent. In the live version this request goes straight to Jeff's phone the moment you press the button.</p>
+        <p class="note">Your request is on its way to Jeff.</p>
       </div>
     </div>
   </section>
@@ -405,32 +405,60 @@ document.querySelectorAll(".tag").forEach(b => b.addEventListener("click", () =>
   $("#formLede").textContent = copy[mode].l;
   $("#form").style.display = ""; $("#done").classList.remove("on"); $("#err").classList.remove("on");
 }));
-$("#form").addEventListener("submit", e => {
-  e.preventDefault();
-  const name = $("#fn").value.trim(), digits = $("#ph").value.replace(/\D/g,"");
+const ENDPOINT = "https://formsubmit.co/ajax/jerseyjeffautos@gmail.com";
+const FAIL = "That didn't go through. Text or call Jeff at (732) 743-5879 and he'll take it from there.";
+const v = id => { const el = $("#"+id); return el ? el.value.trim() : ""; };
+const kinds = {find:"Find me a vehicle", vip:"VIP visit", trade:"Trade value", lease:"Lease ending"};
+function send(form, errEl, data, onOk){
+  const btn = form.querySelector("button.send"), label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Sending...";
+  errEl.classList.remove("on");
+  const body = {_subject:"Website lead: "+data.Request+" ("+data.Name+")", _template:"table", _captcha:"false"};
+  Object.keys(data).forEach(k => { if(data[k]) body[k] = data[k]; });
+  fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body:JSON.stringify(body)})
+    .then(r => r.json().then(j => ({ok:r.ok, j})))
+    .then(x => { if(x.ok && String(x.j.success) === "true") onOk(); else throw new Error(x.j.message || "not sent"); })
+    .catch(() => { errEl.textContent = FAIL; errEl.classList.add("on"); })
+    .finally(() => { btn.disabled = false; btn.textContent = label; });
+}
+function check(fn, ph, ok, errEl){
+  const name = v(fn), digits = v(ph).replace(/\D/g,"");
   let msg = "";
   if(!name) msg = "Add your first name so Jeff knows who he's talking to.";
   else if(digits.length < 10) msg = "Add a 10-digit mobile number so Jeff can reach you.";
-  else if(!$("#ok").checked) msg = "Check the box so Jeff has your okay to text or call.";
-  if(msg){ const el = $("#err"); el.textContent = msg; el.classList.add("on"); return; }
-  const how = document.querySelector("input[name=how]:checked").value;
-  $("#who").textContent = name;
-  $("#doneMsg").textContent = copy[mode].d({how, model:$("#model").value, vcar:$("#vcar").value.trim(), when:$("#when").value.trim(), vtrade:$("#vtrade").value.trim(), tcar:$("#tcar").value.trim(), lend:$("#lend").value.trim()});
-  $("#form").style.display = "none";
-  const d = $("#done"); d.classList.add("on"); d.focus();
+  else if(!$("#"+ok).checked) msg = "Check the box so Jeff has your okay to text or call.";
+  if(msg){ errEl.textContent = msg; errEl.classList.add("on"); return false; }
+  return true;
+}
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const errEl = $("#err");
+  if(!check("fn","ph","ok",errEl)) return;
+  const name = v("fn"), how = document.querySelector("input[name=how]:checked").value;
+  const data = {Request:kinds[mode], Name:name, Mobile:v("ph"), "Reach me by":how, "Okay to contact":"Yes"};
+  if(mode==="find"){ data.Vehicle = $("#model").value; data["Must-haves"] = v("must"); }
+  if(mode==="vip"){ data.Vehicle = v("vcar"); data["Best day and time"] = v("when"); data.Trade = v("vtrade"); }
+  if(mode==="trade"){ data["Trade vehicle"] = v("tcar"); data.Miles = v("tmiles"); data.Notes = v("tnote"); }
+  if(mode==="lease"){ data["Leased vehicle"] = v("lcar"); data["Lease ends"] = v("lend"); data["Thinking about"] = $("#lnote").value; }
+  send(e.target, errEl, data, () => {
+    $("#who").textContent = name;
+    $("#doneMsg").textContent = copy[mode].d({how, model:$("#model").value, vcar:v("vcar"), when:v("when"), vtrade:v("vtrade"), tcar:v("tcar"), lend:v("lend")});
+    $("#form").style.display = "none";
+    const d = $("#done"); d.classList.add("on"); d.focus();
+  });
 });
 $("#form2").addEventListener("submit", e => {
   e.preventDefault();
-  const name = $("#fn2").value.trim(), digits = $("#ph2").value.replace(/\D/g,"");
-  let msg = "";
-  if(!name) msg = "Add your first name so Jeff knows who he's talking to.";
-  else if(digits.length < 10) msg = "Add a 10-digit mobile number so Jeff can reach you.";
-  else if(!$("#ok2").checked) msg = "Check the box so Jeff has your okay to text or call.";
-  if(msg){ const el = $("#err2"); el.textContent = msg; el.classList.add("on"); return; }
-  $("#who2").textContent = name;
-  $("#doneMsg2").textContent = copy.vip.d({how:document.querySelector("input[name=how2]:checked").value, vcar:$("#vcar2").value.trim(), when:$("#when2").value.trim(), vtrade:""});
-  $("#form2").style.display = "none";
-  const d = $("#done2"); d.classList.add("on"); d.focus();
+  const errEl = $("#err2");
+  if(!check("fn2","ph2","ok2",errEl)) return;
+  const name = v("fn2"), how = document.querySelector("input[name=how2]:checked").value;
+  const data = {Request:kinds.vip, Name:name, Mobile:v("ph2"), "Reach me by":how, "Okay to contact":"Yes", Vehicle:v("vcar2"), "Best day and time":v("when2")};
+  send(e.target, errEl, data, () => {
+    $("#who2").textContent = name;
+    $("#doneMsg2").textContent = copy.vip.d({how, vcar:v("vcar2"), when:v("when2"), vtrade:""});
+    $("#form2").style.display = "none";
+    const d = $("#done2"); d.classList.add("on"); d.focus();
+  });
 });
 </script>
 </body>
