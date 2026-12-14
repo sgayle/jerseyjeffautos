@@ -24,7 +24,7 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--lot);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
 .ph{border-bottom:2px dotted currentColor}
-.preview{background:var(--ink);color:#DDE3E8;font-size:14px;padding:8px 20px;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .shell{max-width:1080px;margin:0 auto;padding:0 20px}
 
 
@@ -196,7 +196,6 @@ footer a{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="preview">Test version. We're still checking that requests reach Jeff. To be sure, text or call him.</div>
 <div class="shell">
 
   <header class="bar">
@@ -226,6 +225,7 @@ footer a{color:var(--ink)}
 
     <div class="ask">
       <form id="form" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <h2 id="formTitle">What are you looking for?</h2>
         <p class="lede" id="formLede">The more you tell me, the faster I can find it.</p>
         <div class="grid">
@@ -348,6 +348,7 @@ footer a{color:var(--ink)}
     <h2>Pick a time. I'll have everything ready.</h2>
     <div class="ask solo">
       <form id="form2" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="grid">
           <div><label for="fn2">First name</label><input id="fn2" type="text" autocomplete="given-name"></div>
           <div><label for="ph2">Mobile number</label><input id="ph2" type="tel" inputmode="tel" autocomplete="tel"></div>
@@ -405,7 +406,11 @@ document.querySelectorAll(".tag").forEach(b => b.addEventListener("click", () =>
   $("#formLede").textContent = copy[mode].l;
   $("#form").style.display = ""; $("#done").classList.remove("on"); $("#err").classList.remove("on");
 }));
-const ENDPOINT = "https://formsubmit.co/ajax/jerseyjeffautos@gmail.com";
+// Private code from FormSubmit's activation email, so Jeff's address isn't in the page code.
+const FORM_KEY = "PASTE_CODE_FROM_ACTIVATION_EMAIL";
+const ENDPOINT = "https://formsubmit.co/ajax/" + FORM_KEY;
+const LOADED = Date.now();
+const BLOCK = "seo,backlinks,crypto,bitcoin,casino,viagra,web design services,guest post";
 const FAIL = "That didn't go through. Text or call Jeff at (732) 743-5879 and he'll take it from there.";
 const v = id => { const el = $("#"+id); return el ? el.value.trim() : ""; };
 const kinds = {find:"Find me a vehicle", vip:"VIP visit", trade:"Trade value", lease:"Lease ending"};
@@ -413,7 +418,11 @@ function send(form, errEl, data, onOk){
   const btn = form.querySelector("button.send"), label = btn.textContent;
   btn.disabled = true; btn.textContent = "Sending...";
   errEl.classList.remove("on");
-  const body = {_subject:"Website lead: "+data.Request+" ("+data.Name+")", _template:"table", _captcha:"false"};
+  // Spam checks: the hidden field is filled or the form went out within 3 seconds of the page opening.
+  // Bots get a normal-looking thank-you and nothing is sent.
+  const honey = form.querySelector("input[name=_honey]").value;
+  if(honey || Date.now() - LOADED < 3000){ btn.disabled = false; btn.textContent = label; onOk(); return; }
+  const body = {_subject:"Website lead: "+data.Request+" ("+data.Name+")", _template:"table", _captcha:"false", _honey:honey, _blacklist:BLOCK};
   Object.keys(data).forEach(k => { if(data[k]) body[k] = data[k]; });
   fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body:JSON.stringify(body)})
     .then(r => r.json().then(j => ({ok:r.ok, j})))
